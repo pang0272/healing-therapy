@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="botanical">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>송년을 맞이하는 힐링테라피 — 향기로 걷는 내면의 오솔길</title>
+
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================
+       1. CSS Variables & Curated Healing Themes
+       ========================================= */
+    :root {
+      --font-scale: 1;
+      --font-serif: 'Noto Serif KR', serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Theme 1: 웜 보태니컬 (Warm Botanical Ivory) */
+    [data-theme="botanical"] {
+      --bg-main: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F0EAE0;
+      --text-main: #1F3A2E;
+      --text-muted: #52675D;
+      --accent: #D97736;
+      --accent-soft: rgba(217, 119, 54, 0.12);
+      --accent-border: rgba(217, 119, 54, 0.35);
+      --secondary: #3A6B54;
+      --border-color: rgba(31, 58, 46, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.86);
+      --shadow-soft: 0 12px 32px rgba(31, 58, 46, 0.06);
+    }
+
+    /* Theme 2: 딥 포레스트 (Deep Forest Dark) */
+    [data-theme="forest"] {
+      --bg-main: #14261E;
+      --bg-card: #1C3329;
+      --bg-card-subtle: #233E32;
+      --text-main: #F2EFE9;
+      --text-muted: #B6C5BC;
+      --accent: #D4AF37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-border: rgba(212, 175, 55, 0.4);
+      --secondary: #76A88D;
+      --border-color: rgba(242, 239, 233, 0.14);
+      --dock-bg: rgba(22, 41, 33, 0.90);
+      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Theme 3: 시트러스 선셋 (Citrus Sunset) */
+    [data-theme="citrus"] {
+      --bg-main: #FFF7F0;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FCECE0;
+      --text-main: #3D2418;
+      --text-muted: #785544;
+      --accent: #E86A2C;
+      --accent-soft: rgba(232, 106, 44, 0.12);
+      --accent-border: rgba(232, 106, 44, 0.38);
+      --secondary: #D48C46;
+      --border-color: rgba(61, 36, 24, 0.12);
+      --dock-bg: rgba(255, 251, 247, 0.90);
+      --shadow-soft: 0 12px 32px rgba(61, 36, 24, 0.07);
+    }
+
+    /* Theme 4: 페퍼민트 미스트 (Peppermint Mist) */
+    [data-theme="peppermint"] {
+      --bg-main: #F1F6F5;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #E3EFED;
+      --text-main: #1E2D32;
+      --text-muted: #4E666D;
+      --accent: #2A8C82;
+      --accent-soft: rgba(42, 140, 130, 0.12);
+      --accent-border: rgba(42, 140, 130, 0.38);
+      --secondary: #477A8B;
+      --border-color: rgba(30, 45, 50, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 12px 32px rgba(30, 45, 50, 0.06);
+    }
+
+    /* =========================================
+       2. Base Layout & Typography Scaling
+       ========================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-kr {
+      font-family: var(--font-serif);
+    }
+
+    /* Scaled Typography Classes driven by --font-scale */
+    .t-hero    { font-size: calc(clamp(1.85rem, 3.6vw, 3.1rem) * var(--font-scale)); line-height: 1.28; }
+    .t-title   { font-size: calc(clamp(1.45rem, 2.5vw, 2.25rem) * var(--font-scale)); line-height: 1.35; }
+    .t-sub     { font-size: calc(clamp(1.05rem, 1.45vw, 1.35rem) * var(--font-scale)); line-height: 1.55; }
+    .t-body    { font-size: calc(clamp(0.95rem, 1.15vw, 1.12rem) * var(--font-scale)); line-height: 1.72; }
+    .t-small   { font-size: calc(clamp(0.82rem, 0.95vw, 0.95rem) * var(--font-scale)); line-height: 1.55; }
+    .t-label   { font-size: calc(clamp(0.75rem, 0.85vw, 0.88rem) * var(--font-scale)); letter-spacing: 0.08em; }
+    .t-quote   { font-size: calc(clamp(1.1rem, 1.55vw, 1.45rem) * var(--font-scale)); line-height: 1.6; }
+
+    /* =========================================
+       3. Slide Stage & Smooth Transitions
+       ========================================= */
+    .slide-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 2rem 4.5rem;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+
+    .slide.exit-right {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: auto;
+    }
+
+    /* Subtle custom scrollbar when zoomed in */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+
+    /* =========================================
+       4. Theme-Aware Components
+       ========================================= */
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.25s ease;
+    }
+
+    .theme-card-subtle {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .prompt-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .text-accent {
+      color: var(--accent);
+    }
+
+    .bg-accent {
+      background-color: var(--accent);
+    }
+
+    .copy-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .copy-btn.copied {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       5. Top-Right Floating Control Menu
+       ========================================= */
+    .top-controls {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.25rem;
+      z-index: 50;
+      background-color: var(--dock-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .theme-dropdown {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transform-origin: top right;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* =========================================
+       6. Bottom Hover Navigation Dock
+       ========================================= */
+    .bottom-hover-zone {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 45;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1rem;
+    }
+
+    .nav-dock {
+      background-color: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease,
+                  background-color 0.4s ease;
+      pointer-events: none;
+    }
+
+    .bottom-hover-zone:hover .nav-dock,
+    .bottom-hover-zone.force-open .nav-dock {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .module-dot {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .module-dot .dot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap;
+      background-color: var(--text-main);
+      color: var(--bg-main);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .module-dot:hover .dot-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle bottom hint indicator when dock is hidden */
+    .dock-hint-bar {
+      position: fixed;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      opacity: 0.28;
+      z-index: 40;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .bottom-hover-zone:hover ~ .dock-hint-bar {
+      opacity: 0;
+    }
+
+    /* =========================================
+       7. Toast Notification
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--text-main);
+      color: var(--bg-main);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       TOP-RIGHT FLOATING CONTROL MENU (Theme + Font Size)
+       ========================================================= -->
+  <header class="top-controls rounded-2xl px-3 py-2 flex items-center gap-2 sm:gap-3" aria-label="프레젠테이션 설정">
+    <!-- Theme Switcher Dropdown Trigger -->
+    <div class="relative">
+      <button
+        id="themeMenuBtn"
+        type="button"
+        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium hover:opacity-80 transition"
+        style="background-color: var(--accent-soft); color: var(--text-main);"
+        aria-haspopup="true"
+        aria-expanded="false"
+        title="톤 색상 변경"
+      >
+        <span id="currentThemeDot" class="w-3 h-3 rounded-full inline-block border border-black/15" style="background-color: #D97736;"></span>
+        <span id="currentThemeLabel" class="hidden sm:inline">웜 보태니컬</span>
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Theme Dropdown Menu -->
+      <div
+        id="themeDropdown"
+        class="theme-dropdown hidden absolute right-0 mt-2 w-48 rounded-2xl p-1.5 z-50"
+        role="menu"
+      >
+        <button type="button" data-set-theme="botanical" class="theme-option w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #F7F4EE 50%, #D97736 50%);"></span>
+          <span>웜 보태니컬</span>
+        </button>
+        <button type="button" data-set-theme="forest" class="theme-option w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #14261E 50%, #D4AF37 50%);"></span>
+          <span>딥 포레스트</span>
+        </button>
+        <button type="button" data-set-theme="citrus" class="theme-option w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #FFF7F0 50%, #E86A2C 50%);"></span>
+          <span>시트러스 선셋</span>
+        </button>
+        <button type="button" data-set-theme="peppermint" class="theme-option w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #F1F6F5 50%, #2A8C82 50%);"></span>
+          <span>페퍼민트 미스트</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="w-px h-5 opacity-20" style="background-color: var(--text-main);"></div>
+
+    <!-- Font Size Controls -->
+    <div class="flex items-center gap-1" aria-label="글자 크기 조절">
+      <button
+        id="fontDecreaseBtn"
+        type="button"
+        class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-semibold hover:opacity-75 transition"
+        style="background-color: var(--bg-card-subtle);"
+        title="글자 작게 (↓)"
+        aria-label="글자 작게"
+      >−</button>
+      <button
+        id="fontResetBtn"
+        type="button"
+        class="px-2 h-7 rounded-lg text-xs font-semibold tabular-nums hover:opacity-75 transition"
+        title="클릭하여 100%로 초기화"
+      >100%</button>
+      <button
+        id="fontIncreaseBtn"
+        type="button"
+        class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-semibold hover:opacity-75 transition"
+        style="background-color: var(--bg-card-subtle);"
+        title="글자 크게 (↑)"
+        aria-label="글자 크게"
+      >+</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SLIDE STAGE (10 SLIDES)
+       ========================================================= -->
+  <main id="slideStage" class="slide-stage">
+
+    <!-- ==================== SLIDE 1: INTRO / 표지 ==================== -->
+    <section class="slide active" data-index="0" data-title="표지 · 향기로 걷는 내면의 오솔길">
+      <div class="slide-inner text-center flex flex-col items-center">
+        <!-- Botanical Line-Art SVG Illustration -->
+        <div class="mb-6 w-full max-w-md mx-auto">
+          <svg viewBox="0 0 420 170" fill="none" class="w-full h-auto" aria-hidden="true">
+            <!-- Eucalyptus Stem Left -->
+            <path d="M185 155 C155 120, 125 80, 95 28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+            <ellipse cx="145" cy="115" rx="18" ry="13" transform="rotate(-25 145 115)" stroke="currentColor" stroke-width="1.4" opacity="0.8"/>
+            <ellipse cx="172" cy="100" rx="16" ry="12" transform="rotate(20 172 100)" stroke="currentColor" stroke-width="1.4" opacity="0.8"/>
+            <ellipse cx="118" cy="82" rx="17" ry="12" transform="rotate(-30 118 82)" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+            <ellipse cx="146" cy="68" rx="15" ry="11" transform="rotate(18 146 68)" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+            <ellipse cx="96" cy="50" rx="14" ry="10" transform="rotate(-25 96 50)" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+            <ellipse cx="118" cy="36" rx="12" ry="9" transform="rotate(15 118 36)" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+
+            <!-- Orange Fruit Top Center -->
+            <circle cx="215" cy="58" r="27" stroke="var(--accent)" stroke-width="1.8" fill="var(--accent-soft)"/>
+            <path d="M215 31 C215 22, 224 16, 232 14" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M215 26 C202 18, 192 22, 188 28 C198 32, 208 31, 215 26 Z" stroke="var(--accent)" stroke-width="1.4" fill="var(--accent-soft)"/>
+            <circle cx="226" cy="68" r="1.2" fill="var(--accent)"/>
+            <circle cx="231" cy="61" r="1.2" fill="var(--accent)"/>
+            <circle cx="222" cy="74" r="1.1" fill="var(--accent)"/>
+
+            <!-- Botanical Leaves Right -->
+            <path d="M235 155 C265 118, 295 85, 325 38" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M268 112 C288 105, 306 112, 315 124 C298 128, 280 124, 268 112 Z" stroke="var(--accent)" stroke-width="1.3" opacity="0.85"/>
+            <path d="M286 84 C272 68, 274 52, 284 42 C294 54, 294 70, 286 84 Z" stroke="var(--accent)" stroke-width="1.3" opacity="0.85"/>
+            <path d="M298 76 C318 68, 336 74, 344 86 C328 92, 310 88, 298 76 Z" stroke="var(--accent)" stroke-width="1.3" opacity="0.85"/>
+
+            <!-- Orange Blossoms -->
+            <g transform="translate(65, 95)" stroke="var(--accent)" stroke-width="1.3">
+              <circle cx="0" cy="0" r="3" fill="var(--accent)"/>
+              <ellipse cx="0" cy="-10" rx="4" ry="7"/>
+              <ellipse cx="9" cy="-3" rx="4" ry="7" transform="rotate(72 9 -3)"/>
+              <ellipse cx="6" cy="8" rx="4" ry="7" transform="rotate(144 6 8)"/>
+              <ellipse cx="-6" cy="8" rx="4" ry="7" transform="rotate(-144 -6 8)"/>
+              <ellipse cx="-9" cy="-3" rx="4" ry="7" transform="rotate(-72 -9 -3)"/>
+            </g>
+            <g transform="translate(358, 108) scale(0.85)" stroke="var(--accent)" stroke-width="1.3">
+              <circle cx="0" cy="0" r="3" fill="var(--accent)"/>
+              <ellipse cx="0" cy="-10" rx="4" ry="7"/>
+              <ellipse cx="9" cy="-3" rx="4" ry="7" transform="rotate(72 9 -3)"/>
+              <ellipse cx="6" cy="8" rx="4" ry="7" transform="rotate(144 6 8)"/>
+              <ellipse cx="-6" cy="8" rx="4" ry="7" transform="rotate(-144 -6 8)"/>
+              <ellipse cx="-9" cy="-3" rx="4" ry="7" transform="rotate(-72 -9 -3)"/>
+            </g>
+          </svg>
+        </div>
+
+        <span class="t-label uppercase font-semibold tracking-widest px-4 py-1.5 rounded-full mb-5 inline-block" style="background-color: var(--accent-soft); color: var(--accent);">
+          Aromatherapy &amp; Neuroscience Workshop
+        </span>
+
+        <h1 class="t-hero font-serif-kr font-semibold tracking-tight mb-3">
+          송년을 맞이하는 힐링테라피
+        </h1>
+
+        <p class="t-title font-serif-kr font-normal text-accent mb-6">
+          향기로 걷는 내면의 오솔길
+        </p>
+
+        <p class="t-body text-muted max-w-2xl mx-auto mb-8">
+          치열했던 한 해를 보내는 당신을 위한 시간,<br class="hidden sm:inline" />
+          뇌과학과 후각으로 마주하는 절대적 멈춤과 위로.
+        </p>
+
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full theme-card mb-8">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span class="t-small font-medium">강사 이진희</span>
+        </div>
+
+        <!-- Subtle Keyboard Shortcut Hint -->
+        <p class="text-xs text-muted opacity-75 tracking-wide">
+          ← → 슬라이드 이동 · ↑ ↓ 글자 크기 · 하단 마우스 호버로 모듈 이동
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: 도입 / 멈춤과 숨 ==================== -->
+    <section class="slide" data-index="1" data-title="도입 · 멈춤과 숨">
+      <div class="slide-inner max-w-3xl">
+        <span class="t-label uppercase font-semibold text-accent block mb-3">Prologue · 멈춤과 숨</span>
+        <h2 class="t-hero font-serif-kr font-semibold mb-7">
+          타인의 삶을 지켜주기 위해,<br />
+          정작 내 감정은<br />
+          미뤄두었던 시간들.
+        </h2>
+
+        <p class="t-sub text-muted mb-9">
+          수많은 거절과 긴장, 감정 노동 속에서 쉴 틈 없이 달려온 당신의 뇌와 마음.<br />
+          우리는 너무 자주 멈추는 법을 잊어버립니다.
+        </p>
+
+        <!-- Copyable Prompt / Guide Box -->
+        <div class="prompt-box rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="t-quote font-serif-kr font-medium m-0 copy-target">
+            이제, 이 공간에서만큼은 당신의 후각 세포를 열고 완벽한 ‘멈춤’과 ‘숨’을 허락할 시간입니다.
+          </p>
+          <button type="button" class="copy-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 self-end sm:self-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PHASE 1. 각성 ==================== -->
+    <section class="slide" data-index="2" data-title="Phase 1. 각성 (Awakening)">
+      <div class="slide-inner">
+        <div class="text-center mb-10">
+          <span class="t-label uppercase font-semibold px-3.5 py-1 rounded-full inline-block mb-3" style="background-color: var(--accent-soft); color: var(--accent);">
+            Phase 1. 각성 (Awakening)
+          </span>
+          <h2 class="t-title font-serif-kr font-semibold">
+            유칼립투스로 켜는 뇌의 인지 스위치
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="theme-card rounded-3xl p-7 flex flex-col items-center text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background-color: var(--accent-soft); color: var(--accent);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h11a3 3 0 1 0-3-3M3 17h14a3 3 0 1 1-3 3M3 7h7a2 2 0 1 0-2-2" />
+              </svg>
+            </div>
+            <h3 class="t-sub font-serif-kr font-semibold mb-2">Clear Breathe</h3>
+            <p class="t-body text-muted">
+              막혀있던 호흡기를 열어주는<br />상쾌한 첫 숨
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="theme-card rounded-3xl p-7 flex flex-col items-center text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background-color: var(--accent-soft); color: var(--accent);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.364-6.364-2.121 2.121M8.757 15.243l-2.121 2.121m12.728 0-2.121-2.121M8.757 8.757 6.636 6.636" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3 class="t-sub font-serif-kr font-semibold mb-2">Cellular Awakening</h3>
+            <p class="t-body text-muted">
+              둔감해진 후각 세포를 자극하여<br />무의식을 깨우는 시간
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="theme-card rounded-3xl p-7 flex flex-col items-center text-center">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background-color: var(--accent-soft); color: var(--accent);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v8m4.95-5.05a8 8 0 1 1-9.9 0" />
+              </svg>
+            </div>
+            <h3 class="t-sub font-serif-kr font-semibold mb-2">Mind Switch ON</h3>
+            <p class="t-body text-muted">
+              닫혀있던 인지 스위치를 켜고<br />온전한 나를 마주할 준비
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: 뇌과학의 원리 ==================== -->
+    <section class="slide" data-index="3" data-title="뇌과학의 원리 · 후각 하이웨이">
+      <div class="slide-inner">
+        <div class="mb-7">
+          <span class="t-label uppercase font-semibold text-accent block mb-2">Neuroscience · Olfactory Pathway</span>
+          <h2 class="t-title font-serif-kr font-semibold">
+            뇌과학의 원리: 향기가 감정을 타격하는 ‘하이웨이’
+          </h2>
+        </div>
+
+        <!-- Visual Pathway Comparison Diagram -->
+        <div class="theme-card rounded-3xl p-6 sm:p-8 mb-6 space-y-6">
+          <!-- Pathway 1: Visual / Auditory -->
+          <div class="flex flex-col md:flex-row items-center gap-3 md:gap-4 opacity-75">
+            <div class="px-4 py-2 rounded-xl theme-card-subtle t-small font-semibold min-w-[140px] text-center">
+              [시각 / 청각]
+            </div>
+            <div class="flex-1 w-full flex items-center justify-center">
+              <div class="w-full border-t-2 border-dashed" style="border-color: var(--text-muted);"></div>
+              <span class="text-muted ml-1">▸</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl theme-card-subtle t-small text-center min-w-[150px]">
+              <span class="font-semibold">Thalamus</span> <span class="text-muted">(시상)</span>
+            </div>
+            <div class="flex-1 w-full flex items-center justify-center">
+              <div class="w-full border-t-2 border-dashed" style="border-color: var(--text-muted);"></div>
+              <span class="text-muted ml-1">▸</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl theme-card-subtle t-small text-center min-w-[165px]">
+              <span class="font-semibold">Cortex</span> <span class="text-muted">(대뇌피질)</span>
+            </div>
+          </div>
+
+          <!-- Pathway 2: Olfactory Highway -->
+          <div class="flex flex-col md:flex-row items-center gap-3 md:gap-4 p-4 rounded-2xl" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border);">
+            <div class="px-4 py-2.5 rounded-xl bg-accent text-white t-small font-bold min-w-[140px] text-center shadow-sm">
+              [후각 (Scent)]
+            </div>
+            <div class="flex-1 w-full flex items-center justify-center">
+              <div class="w-full h-1 rounded-full bg-accent"></div>
+              <span class="text-accent font-bold ml-1">▶</span>
+            </div>
+            <div class="px-4 py-2.5 rounded-xl theme-card t-small text-center min-w-[165px] font-medium">
+              <span class="font-bold text-accent">Olfactory Bulb</span><br /><span class="text-xs text-muted">(후각구)</span>
+            </div>
+            <div class="flex-1 w-full flex items-center justify-center">
+              <div class="w-full h-1 rounded-full bg-accent"></div>
+              <span class="text-accent font-bold ml-1">▶</span>
+            </div>
+            <div class="px-4 py-2.5 rounded-xl theme-card t-small text-center min-w-[205px] font-medium" style="border-color: var(--accent);">
+              <span class="font-bold text-accent">Hippocampus (해마)</span><br />
+              <span class="font-bold text-accent">&amp; Amygdala (편도체)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyable Quote Prompt Box -->
+        <div class="prompt-box rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <p class="t-quote font-serif-kr font-semibold m-0 copy-target">
+            “냄새는 복잡한 필터를 거치지 않고 기억과 감정의 중추로 직행합니다.”
+          </p>
+          <button type="button" class="copy-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 self-end sm:self-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+
+        <p class="t-body text-muted">
+          우리가 향기를 맡자마자 과거의 특정 기억이나 감정을 즉각적이고 강렬하게 느끼는 이유입니다.
+          이 ‘직행로’를 통해 우리는 이성으로 억눌렀던 감정에 가장 빠르게 도달할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: 아로마테라피의 목적 ==================== -->
+    <section class="slide" data-index="4" data-title="아로마테라피의 목적 · 중심점">
+      <div class="slide-inner text-center">
+        <span class="t-label uppercase font-semibold text-accent block mb-2">Core Purpose · Center Point</span>
+        <h2 class="t-title font-serif-kr font-semibold mb-8">
+          아로마테라피의 목적: 감정의 중심점(Center Point) 찾기
+        </h2>
+
+        <!-- Clean Radial Convergence Diagram -->
+        <div class="max-w-md mx-auto mb-8">
+          <svg viewBox="0 0 360 360" class="w-full max-w-[340px] mx-auto h-auto" aria-label="감정의 중심점 다이어그램">
+            <!-- Outer Orbit Ring -->
+            <circle cx="180" cy="180" r="130" fill="none" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+            <!-- Converging Arrows -->
+            <!-- Top to Center -->
+            <path d="M180 86 L180 112" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="174,108 186,108 180,117" fill="var(--accent)"/>
+            <!-- Bottom to Center -->
+            <path d="M180 274 L180 248" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="174,252 186,252 180,243" fill="var(--accent)"/>
+            <!-- Left to Center -->
+            <path d="M86 180 L112 180" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="108,174 108,186 117,180" fill="var(--accent)"/>
+            <!-- Right to Center -->
+            <path d="M274 180 L248 180" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="252,174 252,186 243,180" fill="var(--accent)"/>
+
+            <!-- Glowing Central Circle -->
+            <circle cx="180" cy="180" r="64" fill="var(--accent-soft)" />
+            <circle cx="180" cy="180" r="54" fill="var(--accent)" />
+            <text x="180" y="175" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600" font-family="Noto Serif KR, serif">건강하고</text>
+            <text x="180" y="196" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600" font-family="Noto Serif KR, serif">행복한 중심점</text>
+
+            <!-- Outer State Nodes -->
+            <!-- Top: 스트레스 -->
+            <circle cx="180" cy="48" r="34" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.8" />
+            <text x="180" y="53" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">스트레스</text>
+
+            <!-- Bottom: 심신피로 -->
+            <circle cx="180" cy="312" r="34" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.8" />
+            <text x="180" y="317" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">심신피로</text>
+
+            <!-- Left: 불안 -->
+            <circle cx="48" cy="180" r="34" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.8" />
+            <text x="48" y="185" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">불안</text>
+
+            <!-- Right: 무기력 -->
+            <circle cx="312" cy="180" r="34" fill="var(--bg-card)" stroke="var(--accent-border)" stroke-width="1.8" />
+            <text x="312" y="185" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="600">무기력</text>
+          </svg>
+        </div>
+
+        <p class="t-body text-muted max-w-2xl mx-auto">
+          감정 오일이 지향하는 것은 일시적인 ‘들뜬 기분’이 아닙니다.
+          처진 기분은 끌어올리고, 과열된 스트레스는 가라앉혀
+          흔들림 없는 건강한 중심(Center)으로 나를 되돌려 놓는 과정입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 도테라 기분 오일 4종 ==================== -->
+    <section class="slide" data-index="5" data-title="도테라 기분 오일 4종">
+      <div class="slide-inner">
+        <div class="text-center mb-9">
+          <span class="t-label uppercase font-semibold text-accent block mb-2">Mood Management Oils</span>
+          <h2 class="t-title font-serif-kr font-semibold">도테라 기분 오일 4종</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+          <!-- 1. Serenity -->
+          <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl shrink-0 flex items-center justify-center" style="background-color: rgba(139, 110, 174, 0.16); color: #7B5EA7;">
+              <svg class="w-9 h-9" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="12" y="3" width="12" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M14 10v3l-4 4v21a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V17l-4-4v-3"/>
+                <rect x="10" y="21" width="16" height="12" rx="1" fill="currentColor" fill-opacity="0.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="t-sub font-serif-kr font-semibold">Serenity</h3>
+              <p class="t-small text-muted mt-0.5">진정 블렌딩</p>
+              <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color: rgba(139, 110, 174, 0.14); color: #7B5EA7;">라벤더 퍼플 톤</span>
+            </div>
+          </div>
+
+          <!-- 2. Citrus Bliss -->
+          <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl shrink-0 flex items-center justify-center" style="background-color: rgba(232, 122, 46, 0.16); color: #D96B27;">
+              <svg class="w-9 h-9" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="12" y="3" width="12" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M14 10v3l-4 4v21a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V17l-4-4v-3"/>
+                <rect x="10" y="21" width="16" height="12" rx="1" fill="currentColor" fill-opacity="0.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="t-sub font-serif-kr font-semibold">Citrus Bliss</h3>
+              <p class="t-small text-muted mt-0.5">활력 블렌딩</p>
+              <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color: rgba(232, 122, 46, 0.14); color: #D96B27;">시트러스 오렌지 톤</span>
+            </div>
+          </div>
+
+          <!-- 3. Balance -->
+          <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl shrink-0 flex items-center justify-center" style="background-color: rgba(46, 125, 110, 0.16); color: #2A7A6C;">
+              <svg class="w-9 h-9" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="12" y="3" width="12" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M14 10v3l-4 4v21a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V17l-4-4v-3"/>
+                <rect x="10" y="21" width="16" height="12" rx="1" fill="currentColor" fill-opacity="0.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="t-sub font-serif-kr font-semibold">Balance</h3>
+              <p class="t-small text-muted mt-0.5">스트레스 해소 블렌딩</p>
+              <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color: rgba(46, 125, 110, 0.14); color: #2A7A6C;">포레스트 그린·블루 톤</span>
+            </div>
+          </div>
+
+          <!-- 4. Elevation -->
+          <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl shrink-0 flex items-center justify-center" style="background-color: rgba(212, 160, 44, 0.18); color: #B9861D;">
+              <svg class="w-9 h-9" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="12" y="3" width="12" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M14 10v3l-4 4v21a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V17l-4-4v-3"/>
+                <rect x="10" y="21" width="16" height="12" rx="1" fill="currentColor" fill-opacity="0.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="t-sub font-serif-kr font-semibold">Elevation</h3>
+              <p class="t-small text-muted mt-0.5">내면적 위로 블렌딩</p>
+              <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color: rgba(212, 160, 44, 0.16); color: #B9861D;">웜 골드·앰버 톤</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: 도테라 감정오일 6종 ==================== -->
+    <section class="slide" data-index="6" data-title="도테라 감정오일 6종">
+      <div class="slide-inner">
+        <div class="text-center mb-8">
+          <h2 class="t-title font-serif-kr font-semibold mb-1.5">도테라 감정오일 6종</h2>
+          <p class="t-small text-muted">doTERRA Emotional Aromatherapy System</p>
+        </div>
+
+        <!-- Row 1: 활력 & 긍정 -->
+        <div class="mb-6">
+          <p class="t-label font-semibold text-accent mb-3">활력 &amp; 긍정 (Uplifting)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #E08234;">
+              <h3 class="t-sub font-serif-kr font-semibold">Motivate</h3>
+              <p class="t-small text-muted mt-1">동기 부여</p>
+            </div>
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #E2B82A;">
+              <h3 class="t-sub font-serif-kr font-semibold">Cheer</h3>
+              <p class="t-small text-muted mt-1">응원</p>
+            </div>
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #D44F5E;">
+              <h3 class="t-sub font-serif-kr font-semibold">Passion</h3>
+              <p class="t-small text-muted mt-1">열정</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 치유 & 평온 -->
+        <div>
+          <p class="t-label font-semibold text-accent mb-3">치유 &amp; 평온 (Soothing)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #7BAE4F;">
+              <h3 class="t-sub font-serif-kr font-semibold">Forgive</h3>
+              <p class="t-small text-muted mt-1">용서</p>
+            </div>
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #8E74B3;">
+              <h3 class="t-sub font-serif-kr font-semibold">Console</h3>
+              <p class="t-small text-muted mt-1">위로</p>
+            </div>
+            <div class="theme-card rounded-2xl p-5 border-t-4" style="border-top-color: #36A1CE;">
+              <h3 class="t-sub font-serif-kr font-semibold">Peace</h3>
+              <p class="t-small text-muted mt-1">평화</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: PHASE 3. 위로 ==================== -->
+    <section class="slide" data-index="7" data-title="Phase 3. 위로 (Comfort)">
+      <div class="slide-inner max-w-3xl">
+        <div class="flex items-center gap-4 mb-5">
+          <!-- Warm Radiant Orange Botanical Accent -->
+          <div class="w-14 h-14 rounded-full flex items-center justify-center shrink-0" style="background: radial-gradient(circle, rgba(232,106,44,0.28) 0%, rgba(232,106,44,0.06) 70%);">
+            <svg class="w-8 h-8 text-accent" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="16" cy="18" r="10" fill="var(--accent-soft)"/>
+              <path d="M16 8 C16 5, 19 3, 21 3" stroke-linecap="round"/>
+              <path d="M16 7 C12 4, 9 6, 8 8 C11 9, 14 9, 16 7 Z" fill="var(--accent-soft)"/>
+            </svg>
+          </div>
+          <div>
+            <span class="t-label uppercase font-semibold text-accent block">Phase 3. 위로 (Comfort)</span>
+            <h2 class="t-title font-serif-kr font-semibold">오렌지 힐링 타임: 절대적인 위로와 격려</h2>
+          </div>
+        </div>
+
+        <div class="theme-card rounded-3xl p-7 sm:p-8 mb-6 space-y-4">
+          <p class="t-body">
+            태양의 에너지를 머금은 오렌지 향기로<br class="hidden sm:inline" />
+            내면 깊은 곳, 상처받은 아이를 어루만집니다.
+          </p>
+          <p class="t-body text-muted">
+            수많은 거절의 말들 속에서도, 고객의 삶을 지킨다는 사명감 하나로
+            묵묵히 자리를 지켜낸 나 자신.
+            올 한 해, 가장 애쓴 당신에게 무조건적인 긍정과 위로를 선물하세요.
+          </p>
+        </div>
+
+        <!-- Copyable Healing Affirmation Box -->
+        <div class="prompt-box rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="t-quote font-serif-kr font-semibold m-0 copy-target">
+            ‘수고했어, 정말 잘 견뎌냈어.’
+          </p>
+          <button type="button" class="copy-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 self-end sm:self-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: PHASE 4. 비움과 다짐 ==================== -->
+    <section class="slide" data-index="8" data-title="Phase 4. 비움과 다짐 (Reset)">
+      <div class="slide-inner">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="t-label uppercase font-semibold px-3.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+            Phase 4. 비움과 다짐 (Reset)
+          </span>
+          <span class="t-small text-muted font-medium">강사 이진희</span>
+        </div>
+
+        <h2 class="t-title font-serif-kr font-semibold mb-5">
+          페퍼민트 리셋 호흡: 송년의 비움, 새해의 다짐
+        </h2>
+
+        <!-- Full-Width Breathing Wave / ECG SVG -->
+        <div class="theme-card rounded-2xl px-4 py-3 mb-6 overflow-hidden">
+          <svg viewBox="0 0 900 90" fill="none" class="w-full h-14 sm:h-16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 45 Q 112 5, 225 45 T 450 45 T 675 45 T 900 45" stroke="var(--accent)" stroke-width="2" opacity="0.45"/>
+            <path d="M0 45 L110 45 L125 20 L140 72 L155 32 L170 45 L330 45 L345 14 L360 76 L375 30 L390 45 L560 45 L575 18 L590 72 L605 32 L620 45 L780 45 L795 22 L810 68 L825 36 L840 45 L900 45" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+          </svg>
+        </div>
+
+        <!-- Two Balanced Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <!-- Exhale -->
+          <div class="theme-card rounded-3xl p-6">
+            <h3 class="t-sub font-serif-kr font-semibold text-accent mb-3">Exhale (내쉬기)</h3>
+            <ul class="space-y-2.5 t-body text-muted list-disc pl-5">
+              <li>페퍼민트 오일을 손바닥에 비벼 깊게 내쉽니다.</li>
+              <li>폐 속에 엉켜있는 올 한 해의 후회, 묵은 스트레스, 타인의 부정적인 감정을 모두 밖으로 뱉어냅니다.</li>
+            </ul>
+          </div>
+
+          <!-- Inhale -->
+          <div class="theme-card rounded-3xl p-6">
+            <h3 class="t-sub font-serif-kr font-semibold text-accent mb-3">Inhale (들이마시기)</h3>
+            <ul class="space-y-2.5 t-body text-muted list-disc pl-5">
+              <li>차갑고 명징한 에너지로 뇌를 깨우는 깊은 들숨.</li>
+              <li>다가올 새해의 맑은 목표와 흔들림 없는 다짐을 가슴 깊이 들이마십니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copyable Breathing Script Prompt Box -->
+        <div class="prompt-box rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="t-small copy-target">
+            <strong>[페퍼민트 리셋 호흡 가이드]</strong><br />
+            내쉬기(Exhale): 올 한 해의 후회와 묵은 스트레스를 모두 비워냅니다. / 들이마시기(Inhale): 차갑고 맑은 에너지로 새해의 목표와 다짐을 가슴 깊이 채웁니다.
+          </div>
+          <button type="button" class="copy-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 self-end sm:self-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: 마무리 / 새해의 시작 ==================== -->
+    <section class="slide" data-index="9" data-title="마무리 · 새해의 시작">
+      <div class="slide-inner max-w-3xl text-center">
+        <span class="t-label uppercase font-semibold text-accent block mb-3">Closing · New Beginning</span>
+        <h2 class="t-hero font-serif-kr font-semibold mb-7">
+          향기로운 새해의 시작,<br />
+          당신의 건강한 중심이 가치를 만듭니다.
+        </h2>
+
+        <p class="t-body text-muted max-w-2xl mx-auto mb-9">
+          당신의 뇌와 감정이 고요하고 건강한 중심(Center)을 잡을 때,
+          고객에게도 그 진정한 가치와 신뢰가 온전히 전달됩니다.<br />
+          흔들림 없는 고요한 내면과 함께, 가장 따뜻하고 향기로운 새해를 맞이하시길 바랍니다.
+        </p>
+
+        <!-- Copyable Closing Message Box -->
+        <div class="prompt-box rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left max-w-xl mx-auto">
+          <p class="t-quote font-serif-kr font-semibold m-0 copy-target">
+            올 한 해, 진심으로 수고하셨습니다.
+          </p>
+          <button type="button" class="copy-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 self-end sm:self-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>복사</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BOTTOM HOVER NAVIGATION DOCK (현재 모듈 / 전체 모듈)
+       ========================================================= -->
+  <div id="bottomHoverZone" class="bottom-hover-zone" aria-label="슬라이드 네비게이션 영역">
+    <nav class="nav-dock rounded-2xl px-4 py-3 w-[94vw] max-w-3xl flex flex-col gap-2.5" aria-label="모듈 이동">
+      <!-- Top Row: Module Counter + Title + Prev/Next -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="moduleCounter" class="text-xs sm:text-sm font-bold tabular-nums px-2.5 py-0.5 rounded-lg shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+            1 / 10
+          </span>
+          <span id="moduleTitle" class="text-xs sm:text-sm font-medium truncate text-muted">
+            표지 · 향기로 걷는 내면의 오솔길
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="prevSlideBtn"
+            type="button"
+            class="w-8 h-8 rounded-xl flex items-center justify-center hover:opacity-75 transition"
+            style="background-color: var(--bg-card-subtle);"
+            title="이전 슬라이드 (←)"
+            aria-label="이전 슬라이드"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            id="nextSlideBtn"
+            type="button"
+            class="w-8 h-8 rounded-xl flex items-center justify-center hover:opacity-75 transition"
+            style="background-color: var(--bg-card-subtle);"
+            title="다음 슬라이드 (→)"
+            aria-label="다음 슬라이드"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1 rounded-full overflow-hidden" style="background-color: var(--border-color);">
+        <div id="progressBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <!-- Clickable Module Buttons (1 ~ 10) -->
+      <div id="moduleDots" class="flex items-center justify-between gap-1 pt-0.5"></div>
+    </nav>
+  </div>
+
+  <!-- Subtle Visual Cue at Very Bottom -->
+  <div class="dock-hint-bar" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">클립보드에 복사되었습니다.</div>
+
+  <!-- =========================================================
+       INTERACTIVE LOGIC (Slides, Keys, Theme, Font Scale, Copy)
+       ========================================================= -->
+  <script>
+    (function () {
+      // State
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+      let fontScalePercent = 100;
+      const MIN_FONT = 80;
+      const MAX_FONT = 150;
+      const FONT_STEP = 10;
+
+      // Theme Metadata
+      const THEMES = {
+        botanical: { label: '웜 보태니컬', dot: '#D97736' },
+        forest:    { label: '딥 포레스트', dot: '#D4AF37' },
+        citrus:    { label: '시트러스 선셋', dot: '#E86A2C' },
+        peppermint:{ label: '페퍼민트 미스트', dot: '#2A8C82' }
+      };
+
+      // DOM References
+      const moduleCounter = document.getElementById('moduleCounter');
+      const moduleTitle = document.getElementById('moduleTitle');
+      const progressBar = document.getElementById('progressBar');
+      const moduleDotsContainer = document.getElementById('moduleDots');
+      const prevSlideBtn = document.getElementById('prevSlideBtn');
+      const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+      const fontDecreaseBtn = document.getElementById('fontDecreaseBtn');
+      const fontResetBtn = document.getElementById('fontResetBtn');
+      const fontIncreaseBtn = document.getElementById('fontIncreaseBtn');
+
+      const themeMenuBtn = document.getElementById('themeMenuBtn');
+      const themeDropdown = document.getElementById('themeDropdown');
+      const currentThemeLabel = document.getElementById('currentThemeLabel');
+      const currentThemeDot = document.getElementById('currentThemeDot');
+      const themeOptions = document.querySelectorAll('[data-set-theme]');
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      /* -----------------------------------------
+         1. Build Module Dots (1 ~ 10)
+         ----------------------------------------- */
+      function buildModuleDots() {
+        moduleDotsContainer.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `모듈 ${idx + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'module-dot flex-1 h-7 rounded-lg text-xs font-semibold flex items-center justify-center';
+          btn.innerHTML = `<span>${idx + 1}</span><span class="dot-tooltip">${title}</span>`;
+          btn.addEventListener('click', () => goToSlide(idx));
+          moduleDotsContainer.appendChild(btn);
+        });
+      }
+
+      /* -----------------------------------------
+         2. Slide Navigation
+         ----------------------------------------- */
+      function goToSlide(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlide) {
+          return;
+        }
+        const direction = targetIndex > currentSlide ? 'next' : 'prev';
+        const prevEl = slides[currentSlide];
+        const nextEl = slides[targetIndex];
+
+        // Clear transition classes
+        slides.forEach(s => s.classList.remove('active', 'exit-left', 'exit-right'));
+
+        prevEl.classList.add(direction === 'next' ? 'exit-left' : 'exit-right');
+        nextEl.scrollTop = 0;
+        nextEl.classList.add('active');
+
+        currentSlide = targetIndex;
+        updateNavigationUI();
+      }
+
+      function updateNavigationUI() {
+        const activeTitle = slides[currentSlide].getAttribute('data-title') || '';
+        moduleCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        moduleTitle.textContent = activeTitle;
+        progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+        prevSlideBtn.disabled = currentSlide === 0;
+        prevSlideBtn.style.opacity = currentSlide === 0 ? '0.35' : '1';
+        nextSlideBtn.disabled = currentSlide === totalSlides - 1;
+        nextSlideBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.35' : '1';
+
+        const dotButtons = moduleDotsContainer.querySelectorAll('.module-dot');
+        dotButtons.forEach((btn, idx) => {
+          if (idx === currentSlide) {
+            btn.style.backgroundColor = 'var(--accent)';
+            btn.style.color = '#FFFFFF';
+          } else {
+            btn.style.backgroundColor = 'var(--bg-card-subtle)';
+            btn.style.color = 'var(--text-muted)';
+          }
+        });
+      }
+
+      prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      /* -----------------------------------------
+         3. Font Size Scaling (80% ~ 150%)
+         ----------------------------------------- */
+      function setFontScale(newPercent) {
+        const clamped = Math.max(MIN_FONT, Math.min(MAX_FONT, newPercent));
+        fontScalePercent = clamped;
+        document.documentElement.style.setProperty('--font-scale', (clamped / 100).toFixed(2));
+        fontResetBtn.textContent = `${clamped}%`;
+      }
+
+      fontDecreaseBtn.addEventListener('click', () => setFontScale(fontScalePercent - FONT_STEP));
+      fontIncreaseBtn.addEventListener('click', () => setFontScale(fontScalePercent + FONT_STEP));
+      fontResetBtn.addEventListener('click', () => {
+        setFontScale(100);
+        showToast('글자 크기를 100%로 초기화했습니다.');
+      });
+
+      /* -----------------------------------------
+         4. Theme Switcher
+         ----------------------------------------- */
+      function applyTheme(themeKey) {
+        if (!THEMES[themeKey]) return;
+        document.documentElement.setAttribute('data-theme', themeKey);
+        currentThemeLabel.textContent = THEMES[themeKey].label;
+        currentThemeDot.style.backgroundColor = THEMES[themeKey].dot;
+        themeDropdown.classList.add('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      themeMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = themeDropdown.classList.toggle('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      themeOptions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-set-theme'));
+        });
+      });
+
+      document.addEventListener('click', () => {
+        themeDropdown.classList.add('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      /* -----------------------------------------
+         5. Keyboard Controls (Arrows)
+         ----------------------------------------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setFontScale(fontScalePercent + FONT_STEP);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setFontScale(fontScalePercent - FONT_STEP);
+        }
+      });
+
+      /* -----------------------------------------
+         6. Touch Swipe Support for Mobile/Tablet
+         ----------------------------------------- */
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const slideStage = document.getElementById('slideStage');
+
+      slideStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      slideStage.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      /* -----------------------------------------
+         7. Copy to Clipboard + Toast Notification
+         ----------------------------------------- */
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2000);
+      }
+
+      function copyTextToClipboard(text) {
+        // Use textarea + execCommand('copy') as reliable primary/fallback for iframes
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (!success && navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+        }
+        return Promise.resolve(success);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = btn.closest('.prompt-box');
+          const target = box ? box.querySelector('.copy-target') : null;
+          if (!target) return;
+
+          const textToCopy = target.innerText.trim();
+          copyTextToClipboard(textToCopy).then((ok) => {
+            if (ok) {
+              const labelSpan = btn.querySelector('span');
+              const originalText = labelSpan.textContent;
+              btn.classList.add('copied');
+              labelSpan.textContent = '복사 완료 ✓';
+              showToast('문구가 클립보드에 복사되었습니다.');
+
+              setTimeout(() => {
+                btn.classList.remove('copied');
+                labelSpan.textContent = originalText;
+              }, 1800);
+            } else {
+              showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+            }
+          });
+        });
+      });
+
+      // Initialize
+      buildModuleDots();
+      updateNavigationUI();
+    })();
+  </script>
+</body>
+</html>
