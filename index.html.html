@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="botanical">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나와 협회의 내일을 담는 아로마 비누 블렌딩 — 이끔이 namoo</title>
+
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================
+       1. CSS Variables & 4 Curated Botanical Themes
+       ========================================================= */
+    :root {
+      --font-scale: 1;
+      --font-serif: 'Noto Serif KR', serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Theme 1: 웜 보태니컬 (Warm Botanical - Default) */
+    [data-theme="botanical"] {
+      --bg-main: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #EFEAE0;
+      --text-main: #2E3B33;
+      --text-muted: #5F6E65;
+      --accent: #6E8B74;
+      --accent-2: #C28E88;
+      --accent-soft: rgba(110, 139, 116, 0.13);
+      --accent-border: rgba(110, 139, 116, 0.35);
+      --border-color: rgba(46, 59, 51, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 12px 32px rgba(46, 59, 51, 0.06);
+      --wash-1: rgba(110, 139, 116, 0.18);
+      --wash-2: rgba(194, 142, 136, 0.16);
+      --wash-3: rgba(182, 160, 200, 0.16);
+    }
+
+    /* Theme 2: 라벤더 캄 (Lavender Calm) */
+    [data-theme="lavender"] {
+      --bg-main: #F7F5FA;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #EFEBF6;
+      --text-main: #352742;
+      --text-muted: #6A5B7A;
+      --accent: #7D5BA6;
+      --accent-2: #B092D1;
+      --accent-soft: rgba(125, 91, 166, 0.12);
+      --accent-border: rgba(125, 91, 166, 0.36);
+      --border-color: rgba(53, 39, 66, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.90);
+      --shadow-soft: 0 12px 32px rgba(53, 39, 66, 0.07);
+      --wash-1: rgba(162, 132, 204, 0.20);
+      --wash-2: rgba(212, 188, 232, 0.22);
+      --wash-3: rgba(139, 168, 152, 0.14);
+    }
+
+    /* Theme 3: 시트러스 웜 (Citrus Warm) */
+    [data-theme="citrus"] {
+      --bg-main: #FFF8F2;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FCEEE3;
+      --text-main: #3E271C;
+      --text-muted: #7C5C4C;
+      --accent: #D66D3C;
+      --accent-2: #E8A54B;
+      --accent-soft: rgba(214, 109, 60, 0.12);
+      --accent-border: rgba(214, 109, 60, 0.36);
+      --border-color: rgba(62, 39, 28, 0.12);
+      --dock-bg: rgba(255, 252, 248, 0.90);
+      --shadow-soft: 0 12px 32px rgba(62, 39, 28, 0.07);
+      --wash-1: rgba(235, 148, 92, 0.20);
+      --wash-2: rgba(245, 212, 128, 0.22);
+      --wash-3: rgba(214, 109, 60, 0.14);
+    }
+
+    /* Theme 4: 딥 포레스트 (Deep Forest - Dark Mode) */
+    [data-theme="forest"] {
+      --bg-main: #13221B;
+      --bg-card: #1B2F26;
+      --bg-card-subtle: #233B30;
+      --text-main: #F3EFE6;
+      --text-muted: #B4C2B9;
+      --accent: #D4B26A;
+      --accent-2: #7FA98E;
+      --accent-soft: rgba(212, 178, 106, 0.15);
+      --accent-border: rgba(212, 178, 106, 0.42);
+      --border-color: rgba(243, 239, 230, 0.14);
+      --dock-bg: rgba(20, 36, 29, 0.92);
+      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --wash-1: rgba(127, 169, 142, 0.14);
+      --wash-2: rgba(212, 178, 106, 0.12);
+      --wash-3: rgba(154, 130, 184, 0.12);
+    }
+
+    /* =========================================================
+       2. Base Layout & Fluid Scaled Typography
+       ========================================================= */
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-kr { font-family: var(--font-serif); }
+
+    /* Typography scaled smoothly via --font-scale */
+    .t-hero   { font-size: calc(clamp(1.85rem, 3.4vw, 3.0rem) * var(--font-scale)); line-height: 1.3; }
+    .t-title  { font-size: calc(clamp(1.4rem, 2.35vw, 2.15rem) * var(--font-scale)); line-height: 1.35; }
+    .t-sub    { font-size: calc(clamp(1.02rem, 1.35vw, 1.3rem) * var(--font-scale)); line-height: 1.55; }
+    .t-body   { font-size: calc(clamp(0.92rem, 1.1vw, 1.08rem) * var(--font-scale)); line-height: 1.72; }
+    .t-small  { font-size: calc(clamp(0.8rem, 0.92vw, 0.94rem) * var(--font-scale)); line-height: 1.55; }
+    .t-label  { font-size: calc(clamp(0.74rem, 0.84vw, 0.86rem) * var(--font-scale)); letter-spacing: 0.08em; }
+    .t-quote  { font-size: calc(clamp(1.06rem, 1.48vw, 1.4rem) * var(--font-scale)); line-height: 1.62; }
+    .t-stepno { font-size: calc(clamp(4.5rem, 9vw, 8.2rem) * var(--font-scale)); line-height: 1; }
+
+    /* =========================================================
+       3. Slide Stage & Smooth Transitions
+       ========================================================= */
+    .slide-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 2rem 4.75rem;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    .slide.exit-left  { opacity: 0; transform: translateX(-36px); }
+    .slide.exit-right { opacity: 0; transform: translateX(36px); }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1060px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 999px; }
+
+    /* Ambient Botanical Watercolor Washes */
+    .bg-wash {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background-color 0.5s ease;
+    }
+
+    /* =========================================================
+       4. Theme-Aware Cards, Prompts & Buttons
+       ========================================================= */
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .theme-card-subtle {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .prompt-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .text-muted  { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent   { background-color: var(--accent); }
+
+    .copy-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .copy-btn.copied {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* =========================================================
+       5. Top-Right Floating Control Menu
+       ========================================================= */
+    .top-controls {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.25rem;
+      z-index: 50;
+      background-color: var(--dock-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .theme-dropdown {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transform-origin: top right;
+    }
+
+    /* =========================================================
+       6. Bottom Hover Module Navigation Dock
+       ========================================================= */
+    .bottom-hover-zone {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      z-index: 45;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1rem;
+    }
+
+    .nav-dock {
+      background-color: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(125%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease,
+                  background-color 0.4s ease;
+      pointer-events: none;
+    }
+
+    .bottom-hover-zone:hover .nav-dock,
+    .bottom-hover-zone.force-open .nav-dock {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .module-dot {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .module-dot .dot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap;
+      background-color: var(--text-main);
+      color: var(--bg-main);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      z-index: 60;
+    }
+
+    .module-dot:hover .dot-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-hint-bar {
+      position: fixed;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      opacity: 0.3;
+      z-index: 40;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .bottom-hover-zone:hover ~ .dock-hint-bar { opacity: 0; }
+
+    /* =========================================================
+       7. Toast Notification
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--text-main);
+      color: var(--bg-main);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Watercolor Background Washes -->
+  <div class="bg-wash w-80 h-80 -top-20 -left-20" style="background-color: var(--wash-1);"></div>
+  <div class="bg-wash w-96 h-96 bottom-0 -right-24" style="background-color: var(--wash-2);"></div>
+  <div class="bg-wash w-72 h-72 top-1/3 right-1/4" style="background-color: var(--wash-3);"></div>
+
+  <!-- =========================================================
+       TOP-RIGHT FLOATING CONTROL MENU (Theme + Font Size)
+       ========================================================= -->
+  <header class="top-controls rounded-2xl px-3 py-2 flex items-center gap-2 sm:gap-3" aria-label="프레젠테이션 설정">
+    <!-- Theme Switcher -->
+    <div class="relative">
+      <button
+        id="themeMenuBtn"
+        type="button"
+        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium hover:opacity-80 transition"
+        style="background-color: var(--accent-soft); color: var(--text-main);"
+        aria-haspopup="true"
+        aria-expanded="false"
+        title="톤 색상 변경"
+      >
+        <span id="currentThemeDot" class="w-3 h-3 rounded-full inline-block border border-black/15" style="background-color: #6E8B74;"></span>
+        <span id="currentThemeLabel" class="hidden sm:inline">웜 보태니컬</span>
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <!-- Theme Dropdown -->
+      <div id="themeDropdown" class="theme-dropdown hidden absolute right-0 mt-2 w-48 rounded-2xl p-1.5 z-50" role="menu">
+        <button type="button" data-set-theme="botanical" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #F7F4EE 50%, #6E8B74 50%);"></span>
+          <span>웜 보태니컬</span>
+        </button>
+        <button type="button" data-set-theme="lavender" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #F7F5FA 50%, #7D5BA6 50%);"></span>
+          <span>라벤더 캄</span>
+        </button>
+        <button type="button" data-set-theme="citrus" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #FFF8F2 50%, #D66D3C 50%);"></span>
+          <span>시트러스 웜</span>
+        </button>
+        <button type="button" data-set-theme="forest" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm text-left hover:opacity-80 transition">
+          <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #13221B 50%, #D4B26A 50%);"></span>
+          <span>딥 포레스트</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="w-px h-5 opacity-20" style="background-color: var(--text-main);"></div>
+
+    <!-- Font Size Controls -->
+    <div class="flex items-center gap-1" aria-label="글자 크기 조절">
+      <button
+        id="fontDecreaseBtn"
+        type="button"
+        class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-semibold hover:opacity-75 transition"
+        style="background-color: var(--bg-card-subtle);"
+        title="글자 작게 (↓)"
+        aria-label="글자 작게"
+      >−</button>
+      <button
+        id="fontResetBtn"
+        type="button"
+        class="px-2 h-7 rounded-lg text-xs font-semibold tabular-nums hover:opacity-75 transition"
+        title="클릭하여 100%로 초기화"
+      >100%</button>
+      <button
+        id="fontIncreaseBtn"
+        type="button"
+        class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-semibold hover:opacity-75 transition"
+        style="background-color: var(--bg-card-subtle);"
+        title="글자 크게 (↑)"
+        aria-label="글자 크게"
+      >+</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SLIDE STAGE (15 SLIDES)
+       ========================================================= -->
+  <main id="slideStage" class="slide-stage">
+
+    <!-- ==================== SLIDE 1: 표지 ==================== -->
+    <section class="slide active" data-index="0" data-title="표지 · 아로마 비누 블렌딩">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Left Text -->
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold px-4 py-1.5 rounded-full inline-block mb-5" style="background-color: var(--accent-soft); color: var(--accent);">
+              Aroma Soap Blending Workshop
+            </span>
+            <h1 class="t-hero font-serif-kr font-semibold tracking-tight mb-5">
+              나와 협회의 내일을 담는<br />
+              아로마 비누 블렌딩
+            </h1>
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full theme-card mb-7">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent-2);"></span>
+              <span class="t-sub font-medium">이끔이 namoo</span>
+            </div>
+            <p class="text-xs text-muted opacity-75">
+              ← → 슬라이드 이동 · ↑ ↓ 글자 크기 · 하단 마우스 호버로 모듈 이동
+            </p>
+          </div>
+
+          <!-- Right Minimalist Soap & Botanical SVG -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <svg viewBox="0 0 280 280" fill="none" class="w-full h-full" aria-hidden="true">
+                <!-- Soft Watercolor Circles -->
+                <circle cx="95" cy="90" r="56" fill="var(--wash-1)"/>
+                <circle cx="195" cy="185" r="52" fill="var(--wash-3)"/>
+                <circle cx="205" cy="115" r="34" fill="var(--wash-2)"/>
+                <!-- Delicate Double Ring -->
+                <circle cx="140" cy="140" r="108" stroke="var(--accent-2)" stroke-width="1.2" opacity="0.65"/>
+                <circle cx="140" cy="140" r="101" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.5"/>
+                <!-- Natural Soap Bar Emblem -->
+                <rect x="86" y="96" width="108" height="88" rx="28" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.8"/>
+                <rect x="96" y="106" width="88" height="68" rx="20" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <text x="140" y="133" text-anchor="middle" fill="var(--text-muted)" font-size="9" letter-spacing="2">NATURAL</text>
+                <text x="140" y="150" text-anchor="middle" fill="var(--text-main)" font-size="14" font-family="Noto Serif KR, serif" font-weight="600">SOAP BAR</text>
+                <!-- Botanical Leaf Sprig -->
+                <path d="M52 155 C62 120, 74 96, 86 72" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M68 118 C54 112, 48 100, 52 92 C62 96, 68 106, 68 118 Z" stroke="var(--accent)" stroke-width="1.2" fill="var(--accent-soft)"/>
+                <path d="M76 96 C88 92, 96 82, 94 74 C84 78, 78 86, 76 96 Z" stroke="var(--accent)" stroke-width="1.2" fill="var(--accent-soft)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: 섹션 오프닝 ==================== -->
+    <section class="slide" data-index="1" data-title="섹션 · 향기로 만나는 풍경">
+      <div class="slide-inner text-center flex flex-col items-center">
+        <!-- Oval Botanical Frame -->
+        <div class="theme-card rounded-full px-10 py-12 sm:px-16 sm:py-16 flex flex-col items-center justify-center max-w-md w-full" style="border-radius: 9999px;">
+          <svg viewBox="0 0 180 150" fill="none" class="w-40 h-32 mb-5" aria-hidden="true">
+            <!-- Lavender Stem -->
+            <path d="M90 140 C90 105, 92 65, 96 22" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="96" cy="30" rx="5" ry="7" fill="rgba(142,116,179,0.45)" stroke="#7D5BA6" stroke-width="1.1"/>
+            <ellipse cx="89" cy="42" rx="4.5" ry="6.5" fill="rgba(142,116,179,0.45)" stroke="#7D5BA6" stroke-width="1.1"/>
+            <ellipse cx="101" cy="46" rx="4.5" ry="6.5" fill="rgba(142,116,179,0.45)" stroke="#7D5BA6" stroke-width="1.1"/>
+            <ellipse cx="88" cy="58" rx="4.5" ry="6" fill="rgba(142,116,179,0.45)" stroke="#7D5BA6" stroke-width="1.1"/>
+            <ellipse cx="99" cy="61" rx="4.5" ry="6" fill="rgba(142,116,179,0.45)" stroke="#7D5BA6" stroke-width="1.1"/>
+            <!-- Citrus Leaf Left (Warm Orange Wash) -->
+            <path d="M88 122 C60 112, 42 90, 36 62 C62 66, 82 88, 88 122 Z" fill="rgba(232,148,92,0.28)" stroke="#C97A4A" stroke-width="1.3"/>
+            <path d="M88 122 L46 72" stroke="#C97A4A" stroke-width="1"/>
+            <!-- Lemon Leaf Right (Soft Yellow Wash) -->
+            <path d="M92 122 C120 112, 138 90, 144 62 C118 66, 98 88, 92 122 Z" fill="rgba(240,210,104,0.32)" stroke="#B89B35" stroke-width="1.3"/>
+            <path d="M92 122 L134 72" stroke="#B89B35" stroke-width="1"/>
+          </svg>
+          <h2 class="t-hero font-serif-kr font-semibold mb-2">향기로 만나는 풍경</h2>
+          <p class="t-sub text-accent font-medium">오일 향 맡기</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 라벤더 오일 소개 (복사) ==================== -->
+    <section class="slide" data-index="2" data-title="라벤더 · 감사의 토대가 되는 평온">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          <!-- Left Botanical Card -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="w-full max-w-[260px] rounded-t-full rounded-b-3xl p-7 flex flex-col items-center text-center border" style="background: linear-gradient(180deg, rgba(142,116,179,0.22) 0%, rgba(142,116,179,0.06) 100%); border-color: rgba(142,116,179,0.35);">
+              <svg viewBox="0 0 120 150" fill="none" class="w-28 h-36 mb-3" aria-hidden="true">
+                <!-- Essential Oil Bottle -->
+                <rect x="44" y="16" width="32" height="22" rx="4" fill="#352742"/>
+                <rect x="48" y="38" width="24" height="8" fill="#503D63"/>
+                <path d="M44 46 L34 58 V126 C34 132 39 136 45 136 H75 C81 136 86 132 86 126 V58 L76 46 Z" fill="#4A3222" stroke="#352742" stroke-width="1.5"/>
+                <rect x="36" y="68" width="48" height="48" rx="4" fill="#9E82C4"/>
+                <text x="60" y="90" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Lavender</text>
+                <text x="60" y="104" text-anchor="middle" fill="#EFEBF6" font-size="8">라벤더</text>
+              </svg>
+              <span class="t-label font-semibold uppercase" style="color: #7D5BA6;">Essential Oil 01</span>
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="md:col-span-8 space-y-4">
+            <h2 class="t-title font-serif-kr font-semibold">
+              Lavender 라벤더 : 감사의 토대가 되는 평온
+            </h2>
+
+            <!-- Affirmation Box with Copy Button -->
+            <div class="prompt-box rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="t-quote font-serif-kr font-semibold italic m-0 copy-target">
+                나는 안전한 상태에서 편안하게 나 자신을 표현할 수 있다.
+              </p>
+              <button type="button" class="copy-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 self-end sm:self-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>복사</span>
+              </button>
+            </div>
+
+            <p class="t-small font-semibold text-accent">
+              평온 · 소통 · 자기 안정 (Calmness, Communication &amp; Emotional Balance)
+            </p>
+
+            <ul class="space-y-1.5 t-body text-muted list-disc pl-5">
+              <li>마음을 부드럽게 진정시키고 감정적 긴장을 완화하여 내면의 안정 상태로 복귀</li>
+              <li>스트레스나 불안, 거절에 대한 두려움으로 인해 억눌린 감정과 긴장을 해소</li>
+              <li>단순한 안정을 넘어 ‘안전하게 표현할 수 있는 상태’를 조성하여 감정이 자연스럽게 흐르도록 유도</li>
+              <li>불안, 감정 억제, 수면 장애, 긴장 상태에서 깊은 이완 제공</li>
+            </ul>
+
+            <!-- Compact 2-Col Table -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-accent mb-1">향상</div>
+                <div class="t-small font-medium">평온, 자기표현, 평화로움</div>
+              </div>
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-muted mb-1">완화</div>
+                <div class="t-small font-medium">긴장, 불안감, 감정 억제</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: 라벤더 향 맡기 & 질문 (복사) ==================== -->
+    <section class="slide" data-index="3" data-title="향 맡기 · Lavender">
+      <div class="slide-inner max-w-3xl text-center">
+        <span class="t-label uppercase font-semibold px-4 py-1.5 rounded-full inline-block mb-4" style="background-color: rgba(125,91,166,0.14); color: #7D5BA6;">
+          향 맡기 · Lavender
+        </span>
+
+        <div class="prompt-box rounded-3xl p-7 sm:p-9 text-left space-y-6">
+          <div class="copy-target space-y-6">
+            <p class="t-title font-serif-kr font-semibold text-center leading-relaxed">
+              나는 평온한 마음으로 내 감정을 표현하며,<br class="hidden sm:inline" />
+              나와 함께한 모든 순간에 감사합니다.
+            </p>
+            <hr style="border-color: var(--accent-border);" />
+            <div class="text-center space-y-2">
+              <p class="t-label font-bold text-accent uppercase">나를 향한 질문</p>
+              <p class="t-sub font-medium">
+                Q. 지금 내 마음의 긴장을 내려놓고, 협회와 나의 일상에서 온전히 감사할 수 있는 한 가지는 무엇인가요?
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button type="button" class="copy-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: 와일드 오렌지 오일 소개 (복사) ==================== -->
+    <section class="slide" data-index="4" data-title="와일드 오렌지 · 풍요의 온기">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          <!-- Left Botanical Card -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="w-60 h-60 sm:w-64 sm:h-64 rounded-full p-6 flex flex-col items-center justify-center text-center border" style="background: radial-gradient(circle, rgba(235,148,92,0.28) 0%, rgba(235,148,92,0.06) 72%); border-color: rgba(214,109,60,0.35);">
+              <svg viewBox="0 0 120 150" fill="none" class="w-28 h-36 mb-1" aria-hidden="true">
+                <rect x="44" y="16" width="32" height="22" rx="4" fill="#3E271C"/>
+                <rect x="48" y="38" width="24" height="8" fill="#5E3D2E"/>
+                <path d="M44 46 L34 58 V126 C34 132 39 136 45 136 H75 C81 136 86 132 86 126 V58 L76 46 Z" fill="#4A3222" stroke="#3E271C" stroke-width="1.5"/>
+                <rect x="36" y="68" width="48" height="48" rx="4" fill="#E8843C"/>
+                <text x="60" y="88" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600">Wild Orange</text>
+                <text x="60" y="103" text-anchor="middle" fill="#FFF3E8" font-size="8">와일드 오렌지</text>
+              </svg>
+              <span class="t-label font-semibold uppercase" style="color: #D66D3C;">Essential Oil 02</span>
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="md:col-span-8 space-y-4">
+            <h2 class="t-title font-serif-kr font-semibold">
+              Wild Orange 와일드 오렌지 : 내면을 데우는 풍요의 온기
+            </h2>
+
+            <!-- Affirmation Box with Copy Button -->
+            <div class="prompt-box rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="t-quote font-serif-kr font-semibold italic m-0 copy-target">
+                나는 결핍이 아닌 풍요의 관점에서 삶을 바라보고, 나의 에너지와 따뜻함을 자유롭게 나눌 수 있다.
+              </p>
+              <button type="button" class="copy-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 self-end sm:self-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>복사</span>
+              </button>
+            </div>
+
+            <p class="t-small font-semibold text-accent">
+              풍요감 · 창조성 · 감정적 나눔과 확장 (Abundance, Creativity, Emotional Generosity)
+            </p>
+
+            <ul class="space-y-1.5 t-body text-muted list-disc pl-5">
+              <li>삶을 결핍이 아닌 풍요의 관점으로 전환시키며 긴장을 풀고 기쁨 회복</li>
+              <li>감정을 ‘소모’로 인식하는 부담감을 덜어내고, 감정적 여유와 따뜻한 나눔의 상태로 인도</li>
+              <li>‘주는 것이 줄어드는 것이 아니라 더 확장된다는 감각’ 회복</li>
+              <li>삶의 작은 기쁨과 순간의 즐거움을 다시 인식하게 하여 자연스럽고 밝은 흐름으로 전환</li>
+            </ul>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-accent mb-1">1 (향상)</div>
+                <div class="t-small font-medium">풍요감, 나눔, 자발성</div>
+              </div>
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-muted mb-1">2 (완화)</div>
+                <div class="t-small font-medium">결핍감, 질투, 부담감</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 와일드 오렌지 향 맡기 & 질문 (복사) ==================== -->
+    <section class="slide" data-index="5" data-title="향 맡기 · Wild Orange">
+      <div class="slide-inner max-w-3xl text-center">
+        <span class="t-label uppercase font-semibold px-4 py-1.5 rounded-full inline-block mb-4" style="background-color: rgba(214,109,60,0.14); color: #D66D3C;">
+          향 맡기 · Wild Orange
+        </span>
+
+        <div class="prompt-box rounded-3xl p-7 sm:p-9 text-left space-y-6">
+          <div class="copy-target space-y-6">
+            <p class="t-title font-serif-kr font-semibold text-center leading-relaxed">
+              내 안의 풍요로운 에너지를 믿으며,<br class="hidden sm:inline" />
+              세상에 따뜻한 온기를 나눕니다.
+            </p>
+            <hr style="border-color: var(--accent-border);" />
+            <div class="text-center space-y-2">
+              <p class="t-label font-bold text-accent uppercase">나를 향한 질문</p>
+              <p class="t-sub font-medium">
+                Q. 오늘 내가 협회 동료들과 주변 사람들에게 건네고 싶은 다정한 온기와 격려는 무엇인가요?
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button type="button" class="copy-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: 레몬 오일 소개 (복사) ==================== -->
+    <section class="slide" data-index="6" data-title="레몬 · 뚜렷한 비전">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          <!-- Left Botanical Card (Diamond Accent) -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="w-56 h-56 sm:w-60 sm:h-60 rounded-3xl p-6 flex flex-col items-center justify-center text-center border" style="background: linear-gradient(135deg, rgba(242,216,102,0.32) 0%, rgba(242,216,102,0.08) 100%); border-color: rgba(196,166,46,0.4);">
+              <svg viewBox="0 0 120 150" fill="none" class="w-28 h-36 mb-1" aria-hidden="true">
+                <rect x="44" y="16" width="32" height="22" rx="4" fill="#3B351A"/>
+                <rect x="48" y="38" width="24" height="8" fill="#595028"/>
+                <path d="M44 46 L34 58 V126 C34 132 39 136 45 136 H75 C81 136 86 132 86 126 V58 L76 46 Z" fill="#4A3222" stroke="#3B351A" stroke-width="1.5"/>
+                <rect x="36" y="68" width="48" height="48" rx="4" fill="#E6C840"/>
+                <text x="60" y="90" text-anchor="middle" fill="#2E2A14" font-size="10.5" font-weight="700">Lemon</text>
+                <text x="60" y="104" text-anchor="middle" fill="#4A431E" font-size="8">레몬</text>
+              </svg>
+              <span class="t-label font-semibold uppercase" style="color: #A68B1B;">Essential Oil 03</span>
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="md:col-span-8 space-y-4">
+            <h2 class="t-title font-serif-kr font-semibold">
+              Lemon 레몬 : 맑은 정신이 그리는 뚜렷한 비전
+            </h2>
+
+            <!-- Affirmation Box with Copy Button -->
+            <div class="prompt-box rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="t-quote font-serif-kr font-semibold italic m-0 copy-target">
+                나는 맑은 마음으로 명확하게 선택하고 행동한다.
+              </p>
+              <button type="button" class="copy-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 self-end sm:self-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>복사</span>
+              </button>
+            </div>
+
+            <p class="t-small font-semibold text-accent">
+              명료함 · 집중 · 감정 정화 (Clarity, Focus &amp; Emotional Cleansing)
+            </p>
+
+            <ul class="space-y-1.5 t-body text-muted list-disc pl-5">
+              <li>마음을 무겁게 하는 감정적 흐름을 걷어내고, 사고를 맑고 단순하게 정리</li>
+              <li>부정적 사고 패턴이나 에너지 분산으로 인해 흐려진 판단력을 복구</li>
+              <li>복잡한 감정을 정돈하여 객관적이고 명확한 선택이 가능한 ‘생각할 수 있는 공간’ 창출</li>
+              <li>무기력, 혼란, 의사결정 어려움 상태에서 활력을 회복하고 행동 의지를 강화</li>
+            </ul>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-accent mb-1">1 (향상)</div>
+                <div class="t-small font-medium">에너지, 정신적 명료함, 영감</div>
+              </div>
+              <div class="theme-card-subtle rounded-2xl p-3.5 text-center">
+                <div class="t-label font-bold text-muted mb-1">2 (완화)</div>
+                <div class="t-small font-medium">혼란, 부정성, 무기력</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: 레몬 향 맡기 & 질문 (복사) ==================== -->
+    <section class="slide" data-index="7" data-title="향 맡기 · Lemon">
+      <div class="slide-inner max-w-3xl text-center">
+        <p class="t-small text-muted mb-3">클린 · 프레시 · 브라이트 (맑고 깨끗하며 에너지를 깨우는 향)</p>
+        <span class="t-label uppercase font-semibold px-4 py-1.5 rounded-full inline-block mb-5" style="background-color: rgba(212,178,56,0.18); color: #A68B1B;">
+          향 맡기 · Lemon
+        </span>
+
+        <div class="prompt-box rounded-3xl p-7 sm:p-9 text-left space-y-6">
+          <div class="copy-target space-y-6">
+            <p class="t-title font-serif-kr font-semibold text-center leading-relaxed">
+              “나는 맑고 명료한 생각으로 나와 협회의<br class="hidden sm:inline" />
+              밝은 비전을 향해 힘차게 나아갑니다.”
+            </p>
+            <hr style="border-color: var(--accent-border);" />
+            <div class="text-center space-y-2">
+              <p class="t-label font-bold text-accent uppercase">나를 향한 질문</p>
+              <p class="t-sub font-medium">
+                Q. 나와 협회가 함께 만들어갈 내일의 모습 중, 가장 기대되고 집중하고 싶은 장면은 무엇인가요?
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button type="button" class="copy-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: 나의 감정에 필요한 향기 찾기 ==================== -->
+    <section class="slide" data-index="8" data-title="나의 감정에 필요한 향기 찾기">
+      <div class="slide-inner">
+        <div class="text-center mb-8">
+          <span class="t-label uppercase font-semibold text-accent block mb-2">Aroma Matching Guide</span>
+          <h2 class="t-title font-serif-kr font-semibold">나의 감정에 필요한 향기 찾기</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Lavender -->
+          <div class="rounded-3xl p-7 text-center border flex flex-col items-center" style="background-color: rgba(162, 132, 204, 0.16); border-color: rgba(125, 91, 166, 0.28);">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" class="w-12 h-12 mb-4" style="color: #7D5BA6;">
+              <path d="M24 42 V10" stroke-linecap="round"/>
+              <ellipse cx="24" cy="11" rx="3" ry="4"/><ellipse cx="19" cy="18" rx="3" ry="4"/><ellipse cx="29" cy="18" rx="3" ry="4"/>
+              <ellipse cx="19" cy="26" rx="3" ry="4"/><ellipse cx="29" cy="26" rx="3" ry="4"/>
+            </svg>
+            <h3 class="t-sub font-serif-kr font-semibold mb-1">평온과 감사</h3>
+            <p class="text-xs font-medium opacity-75 mb-4">Lavender</p>
+            <div class="space-y-2.5 t-small text-left w-full">
+              <p><strong>필요한 순간:</strong> 극도의 불안감, 감정 억제, 수면 장애</p>
+              <p><strong>향상되는 감정:</strong> 평화로움, 안전한 자기표현</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Wild Orange -->
+          <div class="rounded-3xl p-7 text-center border flex flex-col items-center" style="background-color: rgba(235, 148, 92, 0.18); border-color: rgba(214, 109, 60, 0.28);">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" class="w-12 h-12 mb-4" style="color: #D66D3C;">
+              <circle cx="24" cy="27" r="13"/>
+              <path d="M24 14 C24 10, 27 8, 30 8" stroke-linecap="round"/>
+              <path d="M24 13 C19 9, 14 11, 13 14 C17 16, 21 15, 24 13 Z"/>
+            </svg>
+            <h3 class="t-sub font-serif-kr font-semibold mb-1">풍요와 온기</h3>
+            <p class="text-xs font-medium opacity-75 mb-4">Wild Orange</p>
+            <div class="space-y-2.5 t-small text-left w-full">
+              <p><strong>필요한 순간:</strong> 결핍감, 관계의 부담감, 무거운 마음</p>
+              <p><strong>향상되는 감정:</strong> 자발성, 감정적 여유와 나눔</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Lemon -->
+          <div class="rounded-3xl p-7 text-center border flex flex-col items-center" style="background-color: rgba(242, 216, 102, 0.22); border-color: rgba(196, 166, 46, 0.32);">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" class="w-12 h-12 mb-4" style="color: #A68B1B;">
+              <path d="M12 32 C10 22, 18 14, 28 14 C34 14, 38 18, 38 24 C38 34, 28 38, 18 38 C14 38, 13 35, 12 32 Z"/>
+              <path d="M28 14 C30 9, 35 8, 38 10 C36 14, 32 15, 28 14 Z"/>
+            </svg>
+            <h3 class="t-sub font-serif-kr font-semibold mb-1">명료함과 비전</h3>
+            <p class="text-xs font-medium opacity-75 mb-4">Lemon</p>
+            <div class="space-y-2.5 t-small text-left w-full">
+              <p><strong>필요한 순간:</strong> 판단력 혼란, 무기력, 의사결정의 어려움</p>
+              <p><strong>향상되는 감정:</strong> 행동하는 에너지, 정신적 영감</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: 아로마 블렌딩 레시피 (복사) ==================== -->
+    <section class="slide" data-index="9" data-title="아로마 블렌딩 레시피">
+      <div class="slide-inner max-w-4xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="t-label uppercase font-semibold text-accent block mb-1">Blending Formula</span>
+            <h2 class="t-title font-serif-kr font-semibold">아로마 블렌딩 레시피</h2>
+          </div>
+
+          <!-- Recipe Copy Trigger -->
+          <div class="prompt-box rounded-2xl px-3 py-2 flex items-center gap-2 border-l-0">
+            <span class="sr-only copy-target">[아로마 블렌딩 레시피]
+- 비누 베이스: 전체 2Kg / 1개 기준 -
+- 아로마 에센셜 오일: 전체 (라벤더 오일 1병, 오렌지 오일 2병, 레몬 오일 2병) / 1개 기준 (라벤더 오일 13방울, 오렌지 오일 26방울, 레몬 오일 26방울)
+- 천연 분말: 전체 4t 스푼 / 1개 기준 소량</span>
+            <button type="button" class="copy-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card rounded-3xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr style="background-color: var(--accent-soft);">
+                  <th class="p-4 sm:p-5 t-sub font-serif-kr font-semibold border-b" style="border-color: var(--border-color);">재료</th>
+                  <th class="p-4 sm:p-5 t-sub font-serif-kr font-semibold border-b" style="border-color: var(--border-color);">전체 분량 (Total)</th>
+                  <th class="p-4 sm:p-5 t-sub font-serif-kr font-semibold border-b" style="border-color: var(--border-color);">1개 기준 (Per Piece)</th>
+                </tr>
+              </thead>
+              <tbody class="t-body">
+                <tr class="border-b" style="border-color: var(--border-color);">
+                  <td class="p-4 sm:p-5 font-semibold">비누 베이스</td>
+                  <td class="p-4 sm:p-5">2Kg</td>
+                  <td class="p-4 sm:p-5 text-muted">-</td>
+                </tr>
+                <tr class="border-b" style="border-color: var(--border-color);">
+                  <td class="p-4 sm:p-5 font-semibold">아로마 에센셜 오일</td>
+                  <td class="p-4 sm:p-5 leading-relaxed">
+                    라벤더 오일 1병<br />
+                    오렌지 오일 2병<br />
+                    레몬 오일 2병
+                  </td>
+                  <td class="p-4 sm:p-5 leading-relaxed font-medium text-accent">
+                    라벤더 오일 13방울<br />
+                    오렌지 오일 26방울<br />
+                    레몬 오일 26방울
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 sm:p-5 font-semibold">천연 분말</td>
+                  <td class="p-4 sm:p-5">4t 스푼</td>
+                  <td class="p-4 sm:p-5">소량</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: Step 1 ==================== -->
+    <section class="slide" data-index="10" data-title="Step 1. 그릇 담기">
+      <div class="slide-inner max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex flex-col items-center justify-center relative">
+            <span class="t-stepno font-serif-kr font-bold select-none opacity-25 text-accent">01</span>
+            <svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.6" class="w-40 h-24 -mt-6" aria-hidden="true">
+              <path d="M22 36 H102 C100 66, 84 80, 62 80 C40 80, 24 66, 22 36 Z"/>
+              <ellipse cx="62" cy="36" rx="40" ry="8"/>
+              <rect x="96" y="62" width="48" height="22" rx="4" fill="var(--bg-card)"/>
+              <rect x="108" y="44" width="24" height="18" rx="2"/>
+            </svg>
+          </div>
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold text-accent block mb-2">Making Process · 01 / 05</span>
+            <h2 class="t-hero font-serif-kr font-semibold mb-4">Step 1. 그릇 담기</h2>
+            <p class="t-sub text-muted">
+              정량의 재료를 깨끗한 그릇에 정확히 소분하여 담아 준비합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: Step 2 ==================== -->
+    <section class="slide" data-index="11" data-title="Step 2. 오일·분말 섞기">
+      <div class="slide-inner max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-52 h-52 rounded-full flex items-center justify-center" style="background: radial-gradient(circle at 35% 35%, var(--wash-3), var(--wash-1));">
+              <span class="t-stepno font-serif-kr font-bold select-none opacity-45 text-accent">02</span>
+            </div>
+          </div>
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold text-accent block mb-2">Making Process · 02 / 05</span>
+            <h2 class="t-hero font-serif-kr font-semibold mb-4">Step 2. 오일·분말 섞기</h2>
+            <p class="t-sub text-muted">
+              아로마 에센셜 오일과 천연 분말이 뭉치지 않게 고루 섞어 향과 색을 입힙니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: Step 3 ==================== -->
+    <section class="slide" data-index="12" data-title="Step 3. 녹인 베이스와 교반">
+      <div class="slide-inner max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex flex-col items-center justify-center relative">
+            <svg viewBox="0 0 200 200" fill="none" class="w-56 h-56" aria-hidden="true">
+              <circle cx="100" cy="100" r="88" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="10 6" opacity="0.45"/>
+              <circle cx="100" cy="100" r="70" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.55"/>
+              <text x="100" y="122" text-anchor="middle" fill="var(--accent-2)" font-size="68" font-family="Noto Serif KR, serif" font-weight="700" opacity="0.7">03</text>
+            </svg>
+          </div>
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold text-accent block mb-2">Making Process · 03 / 05</span>
+            <h2 class="t-hero font-serif-kr font-semibold mb-4">Step 3. 녹인 베이스와 교반</h2>
+            <p class="t-sub text-muted">
+              적정 온도로 부드럽게 녹인 비누 베이스에 섞어둔 재료를 넣고 천천히 교반합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: Step 4 ==================== -->
+    <section class="slide" data-index="13" data-title="Step 4. 몰드 굳히기">
+      <div class="slide-inner max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="grid grid-cols-2 gap-3 p-4 rounded-3xl theme-card-subtle">
+              <div class="w-20 h-20 rounded-2xl" style="background-color: var(--wash-1);"></div>
+              <div class="w-20 h-20 rounded-2xl" style="background-color: var(--wash-2);"></div>
+              <div class="w-20 h-20 rounded-2xl" style="background-color: var(--wash-3);"></div>
+              <div class="w-20 h-20 rounded-2xl flex items-center justify-center font-serif-kr font-bold text-2xl text-accent" style="background-color: var(--bg-card);">04</div>
+            </div>
+          </div>
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold text-accent block mb-2">Making Process · 04 / 05</span>
+            <h2 class="t-hero font-serif-kr font-semibold mb-4">Step 4. 몰드 굳히기</h2>
+            <p class="t-sub text-muted">
+              준비된 몰드에 기포 없이 붓고, 형태가 단단하게 자리 잡을 때까지 굳혀줍니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: Step 5 ==================== -->
+    <section class="slide" data-index="14" data-title="Step 5. 포장박스 만들기">
+      <div class="slide-inner max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-52 h-52 rounded-3xl theme-card flex flex-col items-center justify-center border-2" style="border-color: var(--accent-border);">
+              <span class="t-stepno font-serif-kr font-bold select-none text-accent opacity-80">05</span>
+              <span class="t-label text-muted mt-1">GIFT FOR TOMORROW</span>
+            </div>
+          </div>
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="t-label uppercase font-semibold text-accent block mb-2">Making Process · 05 / 05</span>
+            <h2 class="t-hero font-serif-kr font-semibold mb-4">Step 5. 포장박스 만들기</h2>
+            <p class="t-sub text-muted">
+              정성껏 완성된 비누를 담을 포장박스를 접어 내일을 위한 선물을 완성합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BOTTOM HOVER MODULE NAVIGATION DOCK (현재 모듈 / 전체 모듈)
+       ========================================================= -->
+  <div id="bottomHoverZone" class="bottom-hover-zone" aria-label="슬라이드 네비게이션 영역">
+    <nav class="nav-dock rounded-2xl px-4 py-3 w-[95vw] max-w-4xl flex flex-col gap-2.5" aria-label="모듈 이동">
+      <!-- Top Row: Counter + Title + Prev/Next -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="moduleCounter" class="text-xs sm:text-sm font-bold tabular-nums px-2.5 py-0.5 rounded-lg shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+            1 / 15
+          </span>
+          <span id="moduleTitle" class="text-xs sm:text-sm font-medium truncate text-muted">
+            표지 · 아로마 비누 블렌딩
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="prevSlideBtn"
+            type="button"
+            class="w-8 h-8 rounded-xl flex items-center justify-center hover:opacity-75 transition"
+            style="background-color: var(--bg-card-subtle);"
+            title="이전 슬라이드 (←)"
+            aria-label="이전 슬라이드"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button
+            id="nextSlideBtn"
+            type="button"
+            class="w-8 h-8 rounded-xl flex items-center justify-center hover:opacity-75 transition"
+            style="background-color: var(--bg-card-subtle);"
+            title="다음 슬라이드 (→)"
+            aria-label="다음 슬라이드"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1 rounded-full overflow-hidden" style="background-color: var(--border-color);">
+        <div id="progressBar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 6.66%;"></div>
+      </div>
+
+      <!-- Clickable Module Buttons (1 ~ 15) -->
+      <div id="moduleDots" class="flex items-center justify-between gap-1 pt-0.5"></div>
+    </nav>
+  </div>
+
+  <div class="dock-hint-bar" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">복사되었습니다!</div>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPT (Slides, Keys, Theme, Scale, Copy)
+       ========================================================= -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+      let fontScalePercent = 100;
+      const MIN_FONT = 80;
+      const MAX_FONT = 150;
+      const FONT_STEP = 10;
+
+      const THEMES = {
+        botanical: { label: '웜 보태니컬', dot: '#6E8B74' },
+        lavender:  { label: '라벤더 캄',   dot: '#7D5BA6' },
+        citrus:    { label: '시트러스 웜', dot: '#D66D3C' },
+        forest:    { label: '딥 포레스트', dot: '#D4B26A' }
+      };
+
+      // DOM Elements
+      const moduleCounter = document.getElementById('moduleCounter');
+      const moduleTitle = document.getElementById('moduleTitle');
+      const progressBar = document.getElementById('progressBar');
+      const moduleDotsContainer = document.getElementById('moduleDots');
+      const prevSlideBtn = document.getElementById('prevSlideBtn');
+      const nextSlideBtn = document.getElementById('nextSlideBtn');
+
+      const fontDecreaseBtn = document.getElementById('fontDecreaseBtn');
+      const fontResetBtn = document.getElementById('fontResetBtn');
+      const fontIncreaseBtn = document.getElementById('fontIncreaseBtn');
+
+      const themeMenuBtn = document.getElementById('themeMenuBtn');
+      const themeDropdown = document.getElementById('themeDropdown');
+      const currentThemeLabel = document.getElementById('currentThemeLabel');
+      const currentThemeDot = document.getElementById('currentThemeDot');
+      const themeOptions = document.querySelectorAll('[data-set-theme]');
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      /* 1. Build 1~15 Module Pills */
+      function buildModuleDots() {
+        moduleDotsContainer.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `모듈 ${idx + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'module-dot flex-1 h-7 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center';
+          btn.innerHTML = `<span>${idx + 1}</span><span class="dot-tooltip">${title}</span>`;
+          btn.addEventListener('click', () => goToSlide(idx));
+          moduleDotsContainer.appendChild(btn);
+        });
+      }
+
+      /* 2. Slide Transition */
+      function goToSlide(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlide) return;
+        const direction = targetIndex > currentSlide ? 'next' : 'prev';
+        const prevEl = slides[currentSlide];
+        const nextEl = slides[targetIndex];
+
+        slides.forEach(s => s.classList.remove('active', 'exit-left', 'exit-right'));
+        prevEl.classList.add(direction === 'next' ? 'exit-left' : 'exit-right');
+        nextEl.scrollTop = 0;
+        nextEl.classList.add('active');
+
+        currentSlide = targetIndex;
+        updateNavigationUI();
+      }
+
+      function updateNavigationUI() {
+        const activeTitle = slides[currentSlide].getAttribute('data-title') || '';
+        moduleCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        moduleTitle.textContent = activeTitle;
+        progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+        prevSlideBtn.disabled = currentSlide === 0;
+        prevSlideBtn.style.opacity = currentSlide === 0 ? '0.35' : '1';
+        nextSlideBtn.disabled = currentSlide === totalSlides - 1;
+        nextSlideBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.35' : '1';
+
+        const dotButtons = moduleDotsContainer.querySelectorAll('.module-dot');
+        dotButtons.forEach((btn, idx) => {
+          if (idx === currentSlide) {
+            btn.style.backgroundColor = 'var(--accent)';
+            btn.style.color = '#FFFFFF';
+          } else {
+            btn.style.backgroundColor = 'var(--bg-card-subtle)';
+            btn.style.color = 'var(--text-muted)';
+          }
+        });
+      }
+
+      prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextSlideBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      /* 3. Font Size Scaling (80% ~ 150%) */
+      function setFontScale(newPercent) {
+        const clamped = Math.max(MIN_FONT, Math.min(MAX_FONT, newPercent));
+        fontScalePercent = clamped;
+        document.documentElement.style.setProperty('--font-scale', (clamped / 100).toFixed(2));
+        fontResetBtn.textContent = `${clamped}%`;
+      }
+
+      fontDecreaseBtn.addEventListener('click', () => setFontScale(fontScalePercent - FONT_STEP));
+      fontIncreaseBtn.addEventListener('click', () => setFontScale(fontScalePercent + FONT_STEP));
+      fontResetBtn.addEventListener('click', () => {
+        setFontScale(100);
+        showToast('글자 크기를 100%로 초기화했습니다.');
+      });
+
+      /* 4. Theme Switcher */
+      function applyTheme(themeKey) {
+        if (!THEMES[themeKey]) return;
+        document.documentElement.setAttribute('data-theme', themeKey);
+        currentThemeLabel.textContent = THEMES[themeKey].label;
+        currentThemeDot.style.backgroundColor = THEMES[themeKey].dot;
+        themeDropdown.classList.add('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      themeMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = themeDropdown.classList.toggle('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      themeOptions.forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme')));
+      });
+
+      document.addEventListener('click', () => {
+        themeDropdown.classList.add('hidden');
+        themeMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      /* 5. Keyboard Controls */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setFontScale(fontScalePercent + FONT_STEP);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setFontScale(fontScalePercent - FONT_STEP);
+        }
+      });
+
+      /* 6. Touch Swipe Support */
+      let touchStartX = 0;
+      const slideStage = document.getElementById('slideStage');
+      slideStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      slideStage.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      /* 7. Copy to Clipboard + Toast */
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (!success && navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+        }
+        return Promise.resolve(success);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = btn.closest('.prompt-box');
+          const target = box ? box.querySelector('.copy-target') : null;
+          if (!target) return;
+
+          const textToCopy = (target.innerText || target.textContent || '').trim();
+          copyTextToClipboard(textToCopy).then((ok) => {
+            if (ok) {
+              const labelSpan = btn.querySelector('span');
+              const originalText = labelSpan.textContent;
+              btn.classList.add('copied');
+              labelSpan.textContent = '복사 완료 ✓';
+              showToast('복사되었습니다!');
+              setTimeout(() => {
+                btn.classList.remove('copied');
+                labelSpan.textContent = originalText;
+              }, 1800);
+            } else {
+              showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+            }
+          });
+        });
+      });
+
+      buildModuleDots();
+      updateNavigationUI();
+    })();
+  </script>
+</body>
+</html>
